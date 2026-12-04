@@ -1,0 +1,78 @@
+===== PART 1: CPU SCHEDULING =====
+(user input shown after each prompt)
+
+=== CPU Scheduling Simulator ===
+Enter number of processes: 4
+  Arrival time of P1: 0
+  Burst time of P1: 7
+  Arrival time of P2: 2
+  Burst time of P2: 4
+  Arrival time of P3: 4
+  Burst time of P3: 1
+  Arrival time of P4: 5
+  Burst time of P4: 4
+
+Choose an algorithm:
+  1. FCFS (Non-Preemptive)
+  2. SJF (Non-Preemptive)
+  3. Round Robin (Preemptive)
+  4. Run All
+Enter choice (1-4): 4
+Enter time quantum (for Round Robin): 2
+
+======== FCFS (Non-Preemptive) ========
+
+Gantt Chart:
+| P1 | P2 | P3 | P4 |
+0    7    11   12   16
+
+Process  Arrival  Burst   Completion  Turnaround  Waiting
+P1       0        7       7           7           0
+P2       2        4       11          9           5
+P3       4        1       12          8           7
+P4       5        4       16          11          7
+
+Average Waiting Time    : 4.75
+Average Turnaround Time : 8.75
+
+======== SJF (Non-Preemptive) ========
+
+Gantt Chart:
+| P1 | P3 | P2 | P4 |
+0    7    8    12   16
+
+Process  Arrival  Burst   Completion  Turnaround  Waiting
+P1       0        7       7           7           0
+P2       2        4       12          10          6
+P3       4        1       8           4           3
+P4       5        4       16          11          7
+
+Average Waiting Time    : 4.00
+Average Turnaround Time : 8.00
+
+======== Round Robin (Preemptive, q=2) ========
+
+Gantt Chart:
+| P1 | P2 | P1 | P3 | P2 | P4 | P1 | P4 | P1 |
+0    2    4    6    7    9    11   13   15   16
+
+Process  Arrival  Burst   Completion  Turnaround  Waiting
+P1       0        7       16          16          9
+P2       2        4       9           7           3
+P3       4        1       7           3           2
+P4       5        4       15          10          6
+
+Average Waiting Time    : 5.00
+Average Turnaround Time : 9.00
+
+
+===== PART 2: BANKER'S ALGORITHM (output only) =====
+
+Need Matrix:
+P0: [2, 2, 0]
+P1: [2, 1, 3]
+P2: [2, 1, 1]
+P3: [1, 1, 1]
+
+System is in a Safe State.
+Safe Sequence: P3 → P0 → P1 → P2
